@@ -17,3 +17,5 @@ jobs:
         run: python3 scripts/check-static.py
       - name: Parse optional demo JavaScript
         run: node --check js/demo.js
+      - name: Parse optional theme picker JavaScript
+        run: node --check js/theme.js

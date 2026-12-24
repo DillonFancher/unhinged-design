@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A zero-dependency copy and paste design kit by Dillon Fancher.">
   <title>Unhinged Design — portable visual kit</title>
-  <link rel="stylesheet" href="css/unhinged.css">
+  <link rel="stylesheet" href="css/unhinged.css" data-theme-stylesheet>
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <main class="ud-shell">
@@ -21,6 +22,10 @@
           <a class="ud-button" href="#gallery">Enter the gallery</a>
           <a class="ud-button ud-button--quiet" href="docs/design-system.md">Read the recipe</a>
         </p>
+        <nav class="ud-range" aria-label="Theme">
+          <a href="?theme=unhinged" data-theme-link="unhinged" aria-current="page">Unhinged</a>
+          <a href="?theme=signal" data-theme-link="signal">Signal</a>
+        </nav>
       </div>
     </section>
 
@@ -72,11 +77,46 @@
         <article class="ud-panel ud-grid__full">
           <h3>Palette / UI neons versus data categoricals</h3>
           <div class="ud-palette" aria-label="Palette swatches">
-            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--acid)"></span><span class="ud-swatch__name">acid / #d7ff2f</span></div>
-            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--hot)"></span><span class="ud-swatch__name">hot / #ff2bd6</span></div>
-            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--cyan)"></span><span class="ud-swatch__name">cyan / #00f5ff</span></div>
-            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-1)"></span><span class="ud-swatch__name">viz teal / #00a9b0</span></div>
-            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-5)"></span><span class="ud-swatch__name">viz olive / #87a300</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--acid)"></span><span class="ud-swatch__name" data-token="--acid">acid / #d7ff2f</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--hot)"></span><span class="ud-swatch__name" data-token="--hot">hot / #ff2bd6</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--cyan)"></span><span class="ud-swatch__name" data-token="--cyan">cyan / #00f5ff</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-1)"></span><span class="ud-swatch__name" data-token="--viz-cat-1">viz teal / #00a9b0</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-5)"></span><span class="ud-swatch__name" data-token="--viz-cat-5">viz olive / #87a300</span></div>
+          </div>
+        </article>
+
+        <article class="ud-panel ud-grid__full" data-theme-only="signal" hidden>
+          <h3>Signal extras / lights, badges, and the full palette</h3>
+          <div class="ud-status-list" aria-label="Example status lights">
+            <span class="ud-light ud-light--ok">Healthy</span>
+            <span class="ud-light ud-light--warning">Degraded</span>
+            <span class="ud-light ud-light--error">Down</span>
+            <span class="ud-light ud-light--unknown">Unknown</span>
+          </div>
+          <p class="ud-status-list" aria-label="Example badges">
+            <span class="ud-status ud-status--unknown">Unknown / no report</span>
+            <span class="ud-badge">Plain badge</span>
+            <span class="ud-badge ud-badge--acid">Acid</span>
+            <span class="ud-badge ud-badge--hot">Hot</span>
+            <span class="ud-badge ud-badge--plasma">Violet</span>
+            <span class="ud-badge ud-badge--cyan">Cyan</span>
+            <span class="ud-badge ud-badge--ember">Orange</span>
+          </p>
+          <p class="ud-help">Bright cues: one per screen, for the thing that matters.</p>
+          <div class="ud-palette" aria-label="Bright cue swatches">
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--acid)"></span><span class="ud-swatch__name" data-token="--acid">acid</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--hot)"></span><span class="ud-swatch__name" data-token="--hot">hot</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--plasma)"></span><span class="ud-swatch__name" data-token="--plasma">violet</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--cyan)"></span><span class="ud-swatch__name" data-token="--cyan">cyan</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--ember)"></span><span class="ud-swatch__name" data-token="--ember">orange</span></div>
+          </div>
+          <p class="ud-help">Data colours: reserved for charts, so a series never looks like a button.</p>
+          <div class="ud-palette" aria-label="Data colour swatches">
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-1)"></span><span class="ud-swatch__name" data-token="--viz-cat-1">viz teal</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-2)"></span><span class="ud-swatch__name" data-token="--viz-cat-2">viz lavender</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-3)"></span><span class="ud-swatch__name" data-token="--viz-cat-3">viz peach</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-4)"></span><span class="ud-swatch__name" data-token="--viz-cat-4">viz rose</span></div>
+            <div class="ud-swatch"><span class="ud-swatch__color" style="--swatch:var(--viz-cat-5)"></span><span class="ud-swatch__name" data-token="--viz-cat-5">viz periwinkle</span></div>
           </div>
         </article>
 

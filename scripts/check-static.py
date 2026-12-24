@@ -84,6 +84,17 @@ for token in ("--void: #050008", "--acid: #d7ff2f", "backdrop-filter: blur(18px)
     if token not in css_text:
         fail(f"required visual recipe is missing: {token}")
 
+# The Signal theme is swapped in by js/theme.js rather than linked, so lint it explicitly.
+signal = ROOT / "css" / "signal.css"
+if not signal.is_file():
+    fail("css/signal.css is required")
+signal_text = signal.read_text(encoding="utf-8")
+if network_reference.search(signal_text):
+    fail("network reference is not allowed in local runtime asset: css/signal.css")
+for token in ("color-scheme: dark", "--void: #080b12", "--acid: #e1ff43", "--on-accent: #181323", "prefers-reduced-motion"):
+    if token not in signal_text:
+        fail(f"required Signal recipe is missing: {token}")
+
 index_text = index.read_text(encoding="utf-8")
 # Ignore navigational anchor destinations while retaining the no-network guard for HTML runtime content.
 index_runtime_text = re.sub(r"(<a\b[^>]*\bhref\s*=\s*)(['\"]).*?\2", r"\1", index_text, flags=re.IGNORECASE | re.DOTALL)

@@ -30,11 +30,32 @@ Minimal card example:
 </main>
 ```
 
+## Themes
+
+Each theme is one standalone stylesheet with the same `.ud-*` classes, so the markup does not change when you switch. Link exactly one of them.
+
+| Theme | Stylesheet | Look |
+| --- | --- | --- |
+| Unhinged (default) | [`css/unhinged.css`](css/unhinged.css) | Neon-brutalist glassmorphism on a void. |
+| Signal | [`css/signal.css`](css/signal.css) | Bright cues, quiet surfaces, and a separate palette reserved for data. Dark only. |
+
+To use Signal, link it in place of the default:
+
+```html
+<link rel="stylesheet" href="css/signal.css">
+```
+
+To preview it, open `index.html?theme=signal`, or use the Unhinged / Signal picker in the gallery's first card. Without the parameter the gallery shows Unhinged.
+
+Signal also styles a few classes the default does not: `.ud-status--unknown`, `.ud-badge` (with `--acid`, `--hot`, `--plasma`, `--cyan`, `--ember`), `.ud-light` (with `--ok`, `--warning`, `--error`, `--unknown`), and `.ud-metric--key`. See [`docs/design-system.md`](docs/design-system.md#signal) for its tokens.
+
 ## Contents
 
 - `index.html` — self-contained visual gallery with fictional data and small demo interactions.
 - `css/unhinged.css` — zero-dependency, independently copyable tokens, background, glass, type, controls, status, data display, responsive rules, and reduced-motion support.
+- `css/signal.css` — the Signal theme: the same classes and the same zero-dependency rules, with flat blue-black surfaces, fluid type and spacing scales, and its own data palette.
 - `js/demo.js` — optional gallery-only copy/status behavior; the CSS and markup do not require JavaScript.
+- `js/theme.js` — optional gallery-only theme picker (`?theme=signal`); a copied stylesheet does not need it.
 - `docs/design-system.md` — design theory, literal recipes, and the standalone adaptations made here.
 - `docs/contributing-examples.md` — how to send future screenshots or snippets without sending private material.
 - `.github/workflows/check.yml` and `scripts/check-static.py` — lightweight source checks only; no build or dependency install.

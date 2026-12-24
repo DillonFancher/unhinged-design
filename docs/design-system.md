@@ -88,3 +88,65 @@ The source interface used application-specific dashboard markup, data, and chart
 - Every heading remains one text node. The RGB split is `text-shadow`, so assistive technology does not receive duplicated visual ghosts.
 - `backdrop-filter`, masking, `color-mix()`, and blend modes are enhancements. Solid/translucent backgrounds, a regular border, and visible text remain the fallback. The stylesheet includes `-webkit-` mask/backdrop declarations for common browser variants.
 - Motion follows the source timing scale (mostly 160ms), while `prefers-reduced-motion: reduce` removes transitions and animation duration. Focus rings are acid, 3px, and offset.
+
+## Signal
+
+Signal is a second theme in `css/signal.css`. It keeps the `.ud-*` classes and token names, so a page switches by linking it in place of `css/unhinged.css`. The gallery previews it at `index.html?theme=signal`. Everything above this heading describes the default theme only.
+
+The idea in one line: **bright cues, quiet surfaces, and a separate palette reserved for data.**
+
+- **Dark only.** `color-scheme: dark`, system sans for text, system monospace for code and numbers that need to align. No web fonts.
+- **Quiet surfaces.** Flat blue-black layers with little contrast between them. No gradients, glass, grid, or scanlines. Shadows are a 1px inner top highlight at 2 percent white plus a short, soft drop.
+- **Inputs read as inputs.** Field borders are noticeably lighter than card borders.
+- **Cues are rationed.** Acid is the primary button, the focus ring, the active pill, and the hover border. The other four cues are for the occasional badge or key number, not decoration.
+- **Data has its own colours.** Charts use `--viz-cat-*`, slightly desaturated, each with a lighter `--viz-glow-*` companion for hover. A series never shares a colour with a button.
+- **Status is a word plus a tint.** Each status colour has a dark tinted background for pills and banners; lights and dots always sit next to a label.
+
+```css
+:root {
+  color-scheme: dark;
+  /* surfaces */
+  --void: #080b12;
+  --void-2: #101621;
+  --card: #111923;
+  --card-strong: #192332;
+  --card-border: #354052;
+  --field: #0c101b;
+  --field-border: #707d93;
+  /* text */
+  --ink: #f4f8ff;
+  --ink-soft: #c5d0e0;
+  --muted: #a7b5ca;
+  --on-accent: #181323;
+  /* bright cues */
+  --acid: #e1ff43;
+  --hot: #ff80d5;
+  --plasma: #cbb4ff;
+  --cyan: #26f5f2;
+  --ember: #ff995c;
+  /* status */
+  --success: #80e3be; --success-bg: #15332f;
+  --error: #ff97aa; --error-bg: #3c202e;
+  --warning: #ffd088; --warning-bg: #352a21;
+  /* data */
+  --viz-cat-1: #4ed7d1; --viz-cat-2: #b296fa; --viz-cat-3: #ffac72;
+  --viz-cat-4: #ec87be; --viz-cat-5: #91b0ff;
+  --viz-glow-1: #69ece1; --viz-glow-2: #cfb4ff; --viz-glow-3: #ffbf88;
+  --viz-glow-4: #f49ed2; --viz-glow-5: #a7c5ff;
+  --viz-neutral: #8892a7;
+  --viz-grid-hairline: rgba(167, 197, 255, 0.14);
+}
+```
+
+Shape and rhythm:
+
+- Cards use `--radius: 0.875rem`, controls `--radius-control: 0.55rem`, pills are fully round.
+- Type is fluid: `--text-xs` and `--text-sm` cover 0.78rem to 0.875rem, `--text-base` sits just under 1rem, and headings scale with `clamp()` up to `--text-display` at 2.5rem to 3.75rem.
+- Spacing is an eight-step fluid scale, `--space-1` (about 0.3rem) to `--space-8` (up to 8rem). `--gap` between cards also scales with the viewport.
+- Reading width is capped at `--measure: 65ch`.
+- Transitions run at `--speed: 160ms` and are removed under `prefers-reduced-motion: reduce`.
+- Hover and `:focus-visible` on interactive elements change the border to acid; the focus ring is acid, 2px, and offset.
+
+Contrast, measured with the WCAG formula: ink, soft, and muted text are at least 7.6:1 on every surface; the dark plum text on the acid button is 16.1:1; status text on its tinted background is at least 7.1:1; field borders are at least 3.8:1 against the surfaces around them; data colours are at least 5:1 on card surfaces. Card borders are deliberately low contrast and are not relied on to convey anything.
+
+Signal adds a few classes the default theme does not style: `.ud-status--unknown`, `.ud-badge` and its cue modifiers, `.ud-light` with `--ok`, `--warning`, `--error`, and `--unknown`, and `.ud-metric--key` for the one number that matters. The default theme's `.ud-panel--tilt-*` modifiers have no effect in Signal.
